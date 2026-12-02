@@ -130,6 +130,7 @@ public class CaveData : MonoBehaviour
         float timeToLoad = Time.time - startTime;
 
         gameManager.CameraMovement.Initialize();
+        gameManager.HuntManager.ObjectsFound = 0;
 
         Debug.Log("Time to load cave: " + width + " x " + height + " x " + depth + ": " + timeToLoad.ToString("0.00") + " seconds");
 
