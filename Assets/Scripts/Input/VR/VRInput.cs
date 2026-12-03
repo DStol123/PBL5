@@ -16,7 +16,7 @@ public class VRInput : MonoBehaviour
     {
         if (!inUse) return;
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) || ControllerActions.Pause.WasPressedThisFrame())
         {
             gameManager.UIManager.TogglePause(!gameManager.Paused);
         }
