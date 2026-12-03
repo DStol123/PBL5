@@ -16,6 +16,7 @@ public class GamepadUICycler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Gamepad.all.Count == 0) return;
         if (Gamepad.current.buttonNorth.value > 0.5f && canCycle)
         {
             CycleIndex();
