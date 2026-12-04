@@ -47,7 +47,7 @@ public class CameraMovement : MonoBehaviour
     {
         if (!initialized || !gameManager.CaveGenerationFinished) return;
 
-        if (Input.GetKeyDown(KeyCode.C)) Calibrate();
+        if (Input.GetKeyDown(KeyCode.C) || ControllerActions.Calibrate.WasPressedThisFrame()) Calibrate();
 
         ApplyMovement();
         
