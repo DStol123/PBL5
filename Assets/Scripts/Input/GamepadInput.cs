@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class GamepadInput : MonoBehaviour
 {
@@ -11,7 +10,8 @@ public class GamepadInput : MonoBehaviour
 
     private void Update()
     {
-        if (!inUse || Gamepad.all.Count == 0) return;
+        // Skip when neither a gamepad nor an XR controller is bound, so other input sources aren't overwritten.
+        if (!inUse || ControllerActions.Move.controls.Count == 0) return;
 
         ReadInput();
         ApplyInput();
@@ -19,13 +19,9 @@ public class GamepadInput : MonoBehaviour
 
     private void ReadInput()
     {
-        Vector2 leftStickInput = Gamepad.current.leftStick.ReadValue();
+        Vector2 leftStickInput = ControllerActions.Move.ReadValue<Vector2>();
 
-        float leftShoulderInput = Gamepad.current.leftShoulder.ReadValue();
-        float rightShoulderInput = Gamepad.current.rightShoulder.ReadValue();
-
-        float verticalInput = leftShoulderInput > 0f ? -leftShoulderInput :
-            rightShoulderInput > 0f ? rightShoulderInput : 0f;
+        float verticalInput = ControllerActions.Vertical.ReadValue<float>();
 
         moveInput = new Vector3(
             leftStickInput.x,
@@ -33,13 +29,9 @@ public class GamepadInput : MonoBehaviour
             leftStickInput.y);
 
 
-        Vector2 rightStickInput = Gamepad.current.rightStick.ReadValue();
+        Vector2 rightStickInput = ControllerActions.Look.ReadValue<Vector2>();
 
-        float leftTriggerInput = Gamepad.current.leftTrigger.ReadValue();
-        float rightTriggerInput = Gamepad.current.rightTrigger.ReadValue();
-
-        float rollInput = leftTriggerInput > 0f ? -leftTriggerInput :
-            rightTriggerInput > 0f ? rightTriggerInput : 0f;
+        float rollInput = ControllerActions.Roll.ReadValue<float>();
 
         lookInput = new Vector3(
             -rightStickInput.y,

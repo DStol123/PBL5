@@ -31,9 +31,9 @@ public class StartShortcuts : MonoBehaviour
             Destroy(this);
         }
 
-        if (!gamepadInput.InUse || Gamepad.all.Count == 0) return;
+        if (!gamepadInput.InUse) return;
 
-        if(Gamepad.current.buttonWest.ReadValue() > 0.5f && canPressBubbleToggle)
+        if(ControllerActions.ToggleBubbles.WasPressedThisFrame() && canPressBubbleToggle)
         {
             HandleBubbleToggleShortcut();
             canPressBubbleToggle = false;
@@ -41,7 +41,7 @@ public class StartShortcuts : MonoBehaviour
             Invoke("ReenableBubbleToggle", minTimeUntilNextPress);
         }
 
-        if(Gamepad.current.buttonSouth.ReadValue() > 0.5f)
+        if(ControllerActions.GenerateCave.WasPressedThisFrame())
         {
             gameManager.GenerateCave();
             Destroy(this);
