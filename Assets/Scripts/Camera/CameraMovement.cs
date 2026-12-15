@@ -149,7 +149,7 @@ public class CameraMovement : MonoBehaviour
 
         rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maximumSpeed);
 
-        Debug.Log("Adding force: " + acceleration + "\nNew Speed: " + rb.linearVelocity);
+        //Debug.Log("Adding force: " + acceleration + "\nNew Speed: " + rb.linearVelocity);
     }
 
     private void BreakOnNoInput()
@@ -235,7 +235,7 @@ public class CameraMovement : MonoBehaviour
     {
         get {  return acceleration; }
         set {
-            Debug.Log("Applying Acceleration: " + value);
+            //Debug.Log("Applying Acceleration: " + value);
             acceleration = Vector3.ClampMagnitude(value, maximumAcceleration); 
         }
     }
@@ -250,7 +250,7 @@ public class CameraMovement : MonoBehaviour
                 Mathf.Clamp(value.y * rotationStrength.y, -maximumAngularAcceleration.y, maximumAngularAcceleration.y),
                 Mathf.Clamp(value.z * rotationStrength.z, -maximumAngularAcceleration.z, maximumAngularAcceleration.z)
             );
-            Debug.Log("Applying Angular Velocity: " + angularVelocity);
+            //Debug.Log("Applying Angular Velocity: " + angularVelocity);
         }
     }
 

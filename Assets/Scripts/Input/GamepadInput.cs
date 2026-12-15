@@ -42,7 +42,7 @@ public class GamepadInput : MonoBehaviour
 
     private void ApplyInput()
     {
-        Debug.Log("Applying Gamepad Input: " + moveInput + " + " + lookInput);
+        //Debug.Log("Applying Gamepad Input: " + moveInput + " + " + lookInput);
         cameraMovement.Acceleration = moveInput;
         cameraMovement.AngularVelocity = lookInput;
     }

@@ -11,10 +11,12 @@ public class StartShortcuts : MonoBehaviour
 
     [SerializeField] private float minTimeUntilNextPress;
     private bool canPressBubbleToggle;
+    private bool canPressCaveGenerationButton;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         canPressBubbleToggle = true;
+        canPressCaveGenerationButton = true;
     }
 
     // Update is called once per frame
@@ -35,14 +37,18 @@ public class StartShortcuts : MonoBehaviour
 
         if(ControllerActions.ToggleBubbles.WasPressedThisFrame() && canPressBubbleToggle)
         {
+            Debug.Log("Bubble Toggle Pressed");
+
             HandleBubbleToggleShortcut();
             canPressBubbleToggle = false;
 
             Invoke("ReenableBubbleToggle", minTimeUntilNextPress);
         }
 
-        if(ControllerActions.GenerateCave.WasPressedThisFrame())
+        if(canPressCaveGenerationButton && ControllerActions.GenerateCave.WasPressedThisFrame())
         {
+            canPressCaveGenerationButton = false;
+            Debug.Log("Cave Generation Button Pressed");
             gameManager.GenerateCave();
             Destroy(this);
         }

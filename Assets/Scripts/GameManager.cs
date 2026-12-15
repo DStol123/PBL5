@@ -47,6 +47,8 @@ public class GameManager : MonoBehaviour
     //public float averageDistanceFromPath;
     public float minNodeDistance;
 
+    private bool caveGenerationStarted;
+
     //public float pathLength;
     //public int pathNodes;
 
@@ -58,6 +60,11 @@ public class GameManager : MonoBehaviour
 
     public UIManager UIManager
     { get { return uiManager; } }
+
+    private void Start()
+    {
+        caveGenerationStarted = false;
+    }
 
     public bool Paused
     {
@@ -78,6 +85,10 @@ public class GameManager : MonoBehaviour
     [ContextMenu("Generate Cave")]
     public void GenerateCave()
     {
+        if (caveGenerationStarted) return;
+
+        caveGenerationStarted = true;
+
         GameObject go = Instantiate(caveGenerator);
 
         caveData = go.GetComponentInChildren<CaveData>();

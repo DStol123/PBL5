@@ -20,9 +20,6 @@ public class RandomWalker : MonoBehaviour
     [SerializeField] private Vector3 negativeBounds;
     [SerializeField] private Vector3 positiveBounds;
 
-    [SerializeField] private GameObject enclosure;
-    [SerializeField] private GameObject waterPlane;
-
     public System.Random rng;
     private Vector3 destination;
 

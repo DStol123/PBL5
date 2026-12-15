@@ -1076,15 +1076,15 @@ MonoBehaviour:
   huntManager: {fileID: 175739692}
   positionTracker: {fileID: 407071093}
   caveGenerationFinished: 0
-  histogramGenerator: {fileID: 0}
-  caveFillPercent: 0.75
+  histogramGenerator: {fileID: 175739694}
+  caveFillPercent: 0.8
   caveWidth: 100
   caveHeight: 100
   caveDepth: 100
   caveSeed: 
   maxTunnelLength: 12
-  maxRadius: 8
-  minRadius: 0
+  maxRadius: 6
+  minRadius: 1.5
   bubbleEmitters: 1
   minTunnelLength: 5
   minNodeDistance: 10

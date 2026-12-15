@@ -13,7 +13,7 @@ public class HistogramGeneration : MonoBehaviour
 
     private void Start()
     {
-        fileName = DateTime.Now.ToString() + ".csv";
+        fileName = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".csv";
     }
 
     public void Initialize()
