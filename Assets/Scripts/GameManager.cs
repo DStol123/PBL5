@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private bool caveGenerationFinished;
 
+    [SerializeField] private HistogramGeneration histogramGenerator;
+
     private float timeAtLoad;
 
     public float caveFillPercent;
@@ -79,6 +81,7 @@ public class GameManager : MonoBehaviour
         GameObject go = Instantiate(caveGenerator);
 
         caveData = go.GetComponentInChildren<CaveData>();
+        histogramGenerator.CaveData = caveData;
         caveData.Dimensions = new Vector3(caveWidth, caveHeight, caveDepth);
         caveData.LoadingBar = loadingBar;
         caveData.GameManager = this;
@@ -101,6 +104,8 @@ public class GameManager : MonoBehaviour
         rw.Initialize();
 
         cameraMovement.CaveData = caveData;
+
+        histogramGenerator.Initialize();
     }
     public bool LookInverted
     {
