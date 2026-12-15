@@ -11462,11 +11462,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2457070466437180622, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Range
-      value: 0.18
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 2457070466437180622, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Intensity
-      value: 0.1
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 2457070466437180622, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_BounceIntensity
@@ -11474,11 +11474,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3697686662809563933, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Range
-      value: 0.18
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 3697686662809563933, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Intensity
-      value: 0.1
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 3697686662809563933, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_BounceIntensity
@@ -11538,11 +11538,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6696128539836609536, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Range
-      value: 0.18
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 6696128539836609536, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Intensity
-      value: 0.1
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 6696128539836609536, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_BounceIntensity
@@ -11550,11 +11550,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6898285670074934361, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Range
-      value: 0.18
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 6898285670074934361, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Intensity
-      value: 0.1
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 6898285670074934361, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_BounceIntensity
@@ -11562,11 +11562,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8139418246332439438, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Range
-      value: 0.18
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 8139418246332439438, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Intensity
-      value: 0.1
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 8139418246332439438, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_BounceIntensity
@@ -11574,11 +11574,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8861643547434847638, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Range
-      value: 0.18
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 8861643547434847638, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_Intensity
-      value: 0.1
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 8861643547434847638, guid: 93618fe72bf0aae4c8bfe3fb6367bc48, type: 3}
       propertyPath: m_BounceIntensity
