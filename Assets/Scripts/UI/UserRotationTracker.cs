@@ -19,8 +19,12 @@ public class UserRotationTracker : MonoBehaviour
     {
         if (disabled) return;
         Vector3 additionFromUserRotation = userCapsule.transform.localEulerAngles;
-        if (inverted) additionFromUserRotation *= -1f;
-        Debug.Log("Inverted: " + inverted);
+        if (inverted)
+        {
+            transform.rotation = Quaternion.identity;
+            return;
+        }
+
         Debug.Log("Angle Addition From User Rotation: " + additionFromUserRotation);
 
         transform.localRotation = Quaternion.Euler(startingEulerRotation + additionFromUserRotation);
