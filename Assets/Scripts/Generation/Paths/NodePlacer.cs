@@ -2,11 +2,14 @@ using UnityEngine;
 
 public class NodePlacer : MonoBehaviour
 {
+    public GameManager GameManager;
     public Node PlaceNode(Vector3 position, Node[] neighbors)
     {
         GameObject nodeObject = new GameObject("Node");
 
         nodeObject.transform.position = position;
+
+        nodeObject.transform.SetParent(GameManager.Cave.transform, true);
 
         Node newNode = nodeObject.AddComponent<Node>();
 

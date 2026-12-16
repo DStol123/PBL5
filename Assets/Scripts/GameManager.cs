@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private HistogramGeneration histogramGenerator;
 
+    public GameObject Cave;
+
     private float timeAtLoad;
 
     public float caveFillPercent;
@@ -90,6 +92,8 @@ public class GameManager : MonoBehaviour
         caveGenerationStarted = true;
 
         GameObject go = Instantiate(caveGenerator);
+
+        Cave = go;
 
         caveData = go.GetComponentInChildren<CaveData>();
         histogramGenerator.CaveData = caveData;
