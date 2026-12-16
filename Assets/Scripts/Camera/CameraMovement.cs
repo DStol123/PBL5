@@ -150,6 +150,13 @@ public class CameraMovement : MonoBehaviour
         rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maximumSpeed);
 
         //Debug.Log("Adding force: " + acceleration + "\nNew Speed: " + rb.linearVelocity);
+
+        if (gameManager.HuntManager.TimeRecorder.Started) return;
+
+        if(Mathf.Abs(rb.linearVelocity.magnitude) > maximumSpeed * 0.1f)
+        {
+            gameManager.HuntManager.TimeRecorder.StartTimer();
+        }
     }
 
     private void BreakOnNoInput()

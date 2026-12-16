@@ -32,4 +32,9 @@ public class HuntManager : MonoBehaviour
             ScavengerHuntText.text = "Found: " + objectsFound + "/" + ObjectsToFind;
         }
     }
+
+    public TimeRecorder TimeRecorder
+    {
+        get { return timeRecorder; }
+    }
 }

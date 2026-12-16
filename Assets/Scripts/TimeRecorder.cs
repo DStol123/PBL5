@@ -7,14 +7,21 @@ public class TimeRecorder : MonoBehaviour
     private float timeAtStart;
     private List<float> timesToFindObjects;
 
+    public bool Started;
+
     private void Awake()
     {
+        Started = false;
         timesToFindObjects = new List<float>();
     }
 
     public void StartTimer()
     {
+        if (Started) return;
+        
         timeAtStart = Time.time;
+
+        Started = true;
     }
 
     public void RecordMilestoneTime()
