@@ -51,6 +51,8 @@ public class RandomWalker : MonoBehaviour
 
         scavengerManager.HuntManager = gameManager.HuntManager;
 
+        nodePlacer.GameManager = gameManager;
+
         rng = new System.Random(seed.GetHashCode());
 
         transform.position = new Vector3(caveData.Dimensions.x / 2f, caveData.Dimensions.y / 2f, caveData.Dimensions.z / 2f);
