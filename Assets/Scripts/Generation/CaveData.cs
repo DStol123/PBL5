@@ -132,6 +132,12 @@ public class CaveData : MonoBehaviour
         gameManager.CameraMovement.Initialize();
         gameManager.HuntManager.ObjectsFound = 0;
 
+        gameManager.Cave.transform.rotation = Quaternion.Euler(
+            Random.Range(-360f, 360f),
+            Random.Range(-360f, 360f),
+            Random.Range(-360f, 360f)
+            );
+
         Debug.Log("Time to load cave: " + width + " x " + height + " x " + depth + ": " + timeToLoad.ToString("0.00") + " seconds");
 
         gameManager.UIManager.DisableMenu(3);
