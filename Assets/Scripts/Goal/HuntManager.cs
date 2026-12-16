@@ -5,6 +5,7 @@ public class HuntManager : MonoBehaviour
 {
     public int ObjectsToFind;
     private int objectsFound;
+    [SerializeField] TimeRecorder timeRecorder;
 
     [SerializeField] private TMP_Text ScavengerHuntText; 
 
@@ -16,7 +17,12 @@ public class HuntManager : MonoBehaviour
     public int ObjectsFound
     {
         get { return objectsFound; }
-        set { 
+        set {
+            if(value > objectsFound)
+            {
+                timeRecorder.RecordMilestoneTime();
+            }
+
             objectsFound = value;
             if(objectsFound >= ObjectsToFind && objectsFound != 0)
             {

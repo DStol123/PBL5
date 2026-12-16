@@ -1017,6 +1017,7 @@ GameObject:
   - component: {fileID: 175739692}
   - component: {fileID: 175739693}
   - component: {fileID: 175739694}
+  - component: {fileID: 175739695}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -1077,6 +1078,7 @@ MonoBehaviour:
   positionTracker: {fileID: 407071093}
   caveGenerationFinished: 0
   histogramGenerator: {fileID: 175739694}
+  Cave: {fileID: 0}
   caveFillPercent: 0.8
   caveWidth: 100
   caveHeight: 100
@@ -1132,6 +1134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HuntManager
   ObjectsToFind: 0
+  timeRecorder: {fileID: 175739695}
   ScavengerHuntText: {fileID: 1866688001}
 --- !u!114 &175739693
 MonoBehaviour:
@@ -1161,6 +1164,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HistogramGeneration
   CaveData: {fileID: 0}
+--- !u!114 &175739695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175739687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148e7cb654ea20f4db41065efe2bea13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimeRecorder
 --- !u!1 &181958606
 GameObject:
   m_ObjectHideFlags: 0

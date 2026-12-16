@@ -10,6 +10,7 @@ public class HistogramGeneration : MonoBehaviour
     private string fileName;
     private Dictionary<int, int> histogram; //Times Visited: Occurrences
     public CaveData CaveData;
+    [SerializeField] private TimeRecorder timeRecorder;
 
     private void Start()
     {
@@ -60,10 +61,41 @@ public class HistogramGeneration : MonoBehaviour
 
     public void RecordToCSV()
     {
-        var lines = new List<string> { "Visits,Nodes" };
-        lines.AddRange(histogram.Select(kvp => $"{kvp.Key},{kvp.Value}"));
+        var lines = new List<string> { "Visits,Nodes,Times" };
 
-        File.WriteAllLines(fileName, lines);
+        int[] keysArray = histogram.Keys.ToArray();
+        int[] valuesArray = histogram.Values.ToArray();
+
+        if (histogram.Count > timeRecorder.Times.Count)
+        {
+            for (int i = 0; i >= histogram.Count; i++)
+            {
+                if (i > timeRecorder.Times.Count)
+                {
+                    lines.Add($"{keysArray[i]},{valuesArray[i]}");
+                    continue;
+                }
+
+                lines.Add($"{keysArray[i]},{valuesArray[i]},{timeRecorder.Times[i]}");
+            }
+        }
+
+        else
+        {
+            for (int i = 0; i >= timeRecorder.Times.Count; i++)
+            {
+                if (i > keysArray.Length)
+                {
+                    lines.Add($",,{timeRecorder.Times[i]}");
+                    continue;
+                }
+
+                lines.Add($"{keysArray[i]},{valuesArray[i]},{timeRecorder.Times[i]}");
+            }
+        }
+
+
+            File.WriteAllLines(fileName, lines);
     }
 
     private int MaxValue()
