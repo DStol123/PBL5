@@ -96,6 +96,11 @@ public class GameManager : MonoBehaviour
         Cave = go;
 
         caveData = go.GetComponentInChildren<CaveData>();
+
+        ScavengerPlacer sp = go.GetComponentInChildren<ScavengerPlacer>();
+
+        sp.GameManager = this;
+
         histogramGenerator.CaveData = caveData;
         caveData.Dimensions = new Vector3(caveWidth, caveHeight, caveDepth);
         caveData.LoadingBar = loadingBar;

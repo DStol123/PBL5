@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 
 public class ScavengerPlacer : MonoBehaviour
 {
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private ScavengerObject[] AllObjects;
     [SerializeField] private List<GameObject> SHobjectsToPlace;
     [SerializeField] private int ObjectsToHuntFor;
@@ -33,6 +34,8 @@ public class ScavengerPlacer : MonoBehaviour
 
         GameObject soObject = Instantiate(SHobjectsToPlace[0], position, rotation);
 
+        soObject.transform.SetParent(gameManager.Cave.transform, true);
+
         ScavengerObject so = soObject.GetComponent<ScavengerObject>();
 
         active[placed] = so;
@@ -56,5 +59,11 @@ public class ScavengerPlacer : MonoBehaviour
     {
         get { return huntManager; }
         set { huntManager = value; }
+    }
+
+    public GameManager GameManager
+    {
+        get { return gameManager; }
+        set {  gameManager = value; }
     }
 }

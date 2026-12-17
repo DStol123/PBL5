@@ -153,7 +153,7 @@ public class HistogramGeneration : MonoBehaviour
 
             for (int i = 0; i < visits.Length; i++)
             {
-                result += histogram[visits[i]];
+                result += visits[i];
             }
 
             totalVisits = result;

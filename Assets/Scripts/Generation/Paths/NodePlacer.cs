@@ -34,6 +34,8 @@ public class NodePlacer : MonoBehaviour
 
         nodeObject.transform.position = position;
 
+        nodeObject.transform.SetParent(GameManager.Cave.transform, true);
+
         Node newNode = nodeObject.AddComponent<Node>();
 
         if(neighbor == null) return newNode;

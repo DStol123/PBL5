@@ -44,6 +44,7 @@ public class LostnessTracker : MonoBehaviour
     
     private float UnfinishedExplorationScore()
     {
+        if (huntManager.ObjectsToFind == 0 || histogramGenerator.TotalNodes == 0) return 0f;
         return (1f - huntManager.ObjectsFound / huntManager.ObjectsToFind) * (1f - histogramGenerator.TotalVisitedNodes / histogramGenerator.TotalNodes);
     }
 

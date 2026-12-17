@@ -153,7 +153,7 @@ public class CameraMovement : MonoBehaviour
 
         if (gameManager.HuntManager.TimeRecorder.Started) return;
 
-        if(Mathf.Abs(rb.linearVelocity.magnitude) > maximumSpeed * 0.1f)
+        if(gameManager.CaveGenerationFinished && Mathf.Abs(rb.linearVelocity.magnitude) > maximumSpeed * 0.2f)
         {
             gameManager.HuntManager.TimeRecorder.StartTimer();
         }
