@@ -34,7 +34,9 @@ public class ScavengerPlacer : MonoBehaviour
 
         GameObject soObject = Instantiate(SHobjectsToPlace[0], position, rotation);
 
-        soObject.transform.SetParent(gameManager.Cave.transform, true);
+        soObject.transform.SetParent(gameManager.Cave.transform, false);
+
+        soObject.transform.localPosition = position;
 
         ScavengerObject so = soObject.GetComponent<ScavengerObject>();
 

@@ -129,7 +129,6 @@ public class CaveData : MonoBehaviour
 
         float timeToLoad = Time.time - startTime;
 
-        gameManager.CameraMovement.Initialize();
         gameManager.HuntManager.ObjectsFound = 0;
 
         gameManager.Cave.transform.rotation = Quaternion.Euler(
@@ -138,13 +137,27 @@ public class CaveData : MonoBehaviour
             Random.Range(-360f, 360f)
             );
 
+        Reposition();
+
         Debug.Log("Time to load cave: " + width + " x " + height + " x " + depth + ": " + timeToLoad.ToString("0.00") + " seconds");
 
         gameManager.UIManager.DisableMenu(3);
 
+        gameManager.CameraMovement.Initialize();
+
         generated = true;
 
         gameManager.CaveGenerationFinished = true;
+    }
+
+    private void Reposition()
+    {
+        Transform cave = gameManager.Cave.transform;
+
+        Vector3 localCenter = new Vector3(50f, 50f, 50f);
+        Vector3 targetCenter = new Vector3(50f, 50f, 50f);
+
+        cave.position += targetCenter - cave.TransformPoint(localCenter);
     }
 
     private void Smooth(int iterations)

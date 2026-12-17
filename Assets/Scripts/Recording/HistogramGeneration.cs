@@ -71,41 +71,40 @@ public class HistogramGeneration : MonoBehaviour
 
     public void RecordToCSV()
     {
-        var lines = new List<string> { "Visits,Nodes,Times,Time,Lostness" };
+        var lines = new List<string>
+    {
+        "Visits,Nodes,Times,Time,Lostness"
+    };
 
-        int[] keysArray = histogram.Keys.ToArray();
-        int[] valuesArray = histogram.Values.ToArray();
+        int[] keysArray = histogram.Keys.OrderBy(k => k).ToArray();
 
-        if (histogram.Count > timeRecorder.Times.Count)
+        int rowCount = Mathf.Max(
+            histogram.Count,
+            timeRecorder.Times.Count,
+            lostnessScores.Count
+        );
+
+        for (int i = 0; i < rowCount; i++)
         {
-            for (int i = 0; i >= histogram.Count; i++)
-            {
-                if (i > timeRecorder.Times.Count)
-                {
-                    lines.Add($"{keysArray[i]},{valuesArray[i]},,{i * 10f},{lostnessScores[i]}");
-                    continue;
-                }
+            string visits = i < keysArray.Length
+                ? keysArray[i].ToString() : "";
 
-                lines.Add($"{keysArray[i]},{valuesArray[i]},{timeRecorder.Times[i]},{i * 10f},{lostnessScores[i]}");
-            }
+            string nodes = i < keysArray.Length
+                ? histogram[keysArray[i]].ToString() : "";
+
+            string times = i < timeRecorder.Times.Count
+                ? timeRecorder.Times[i].ToString() : "";
+
+            string time = i < lostnessScores.Count
+                ? ((i + 1) * 10f).ToString() : "";
+
+            string lostness = i < lostnessScores.Count
+                ? lostnessScores[i].ToString() : "";
+
+            lines.Add($"{visits},{nodes},{times},{time},{lostness}");
         }
 
-        else
-        {
-            for (int i = 0; i >= timeRecorder.Times.Count; i++)
-            {
-                if (i > keysArray.Length)
-                {
-                    lines.Add($",,{timeRecorder.Times[i]}");
-                    continue;
-                }
-
-                lines.Add($"{keysArray[i]},{valuesArray[i]},{timeRecorder.Times[i]}");
-            }
-        }
-
-
-            File.WriteAllLines(fileName, lines);
+        File.WriteAllLines(fileName, lines);
     }
 
     private void SetTotalNodes()
@@ -149,11 +148,12 @@ public class HistogramGeneration : MonoBehaviour
         get 
         {
             int result = 0;
-            int[] visits = histogram.Values.ToArray();
+            int[] visits = histogram.Keys.ToArray();
+            int[] nodes = histogram.Values.ToArray();
 
             for (int i = 0; i < visits.Length; i++)
             {
-                result += visits[i];
+                result += visits[i] * nodes[i];
             }
 
             totalVisits = result;
@@ -168,8 +168,8 @@ public class HistogramGeneration : MonoBehaviour
         {
             int result = 0;
 
-            int[] visits = histogram.Values.ToArray();
-            int[] nodes = histogram.Keys.ToArray();
+            int[] visits = histogram.Keys.ToArray();
+            int[] nodes = histogram.Values.ToArray();
 
             for(int i = 0; i < visits.Length; i++)
             {

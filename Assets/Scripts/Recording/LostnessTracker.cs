@@ -19,6 +19,8 @@ public class LostnessTracker : MonoBehaviour
     {
         totalVisitedNodes = histogramGenerator.TotalVisitedNodes;
 
+        int totalVisits = histogramGenerator.TotalVisits;
+
         if (totalVisitedNodes <= 1) return 0f;
 
         Node[] activeNodes = histogramGenerator.CaveData.activeNodes.ToArray();
@@ -39,7 +41,7 @@ public class LostnessTracker : MonoBehaviour
 
     private float RevisitationScore()
     {
-        return 1 - histogramGenerator.TotalVisitedNodes / histogramGenerator.TotalVisits;
+        return 1 - (float)histogramGenerator.TotalVisitedNodes / (float)histogramGenerator.TotalVisits;
     }
     
     private float UnfinishedExplorationScore()

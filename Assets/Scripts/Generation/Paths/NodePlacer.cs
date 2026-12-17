@@ -7,9 +7,9 @@ public class NodePlacer : MonoBehaviour
     {
         GameObject nodeObject = new GameObject("Node");
 
-        nodeObject.transform.position = position;
+        nodeObject.transform.SetParent(GameManager.Cave.transform, false);
 
-        nodeObject.transform.SetParent(GameManager.Cave.transform, true);
+        nodeObject.transform.localPosition = position;
 
         Node newNode = nodeObject.AddComponent<Node>();
 
@@ -32,9 +32,9 @@ public class NodePlacer : MonoBehaviour
     {
         GameObject nodeObject = new GameObject("Node");
 
-        nodeObject.transform.position = position;
+        nodeObject.transform.SetParent(GameManager.Cave.transform, false);
 
-        nodeObject.transform.SetParent(GameManager.Cave.transform, true);
+        nodeObject.transform.localPosition = position;
 
         Node newNode = nodeObject.AddComponent<Node>();
 
