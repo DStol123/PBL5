@@ -1,3 +1,4 @@
+using NUnit.Framework.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,22 +10,31 @@ public class HistogramGeneration : MonoBehaviour
 {
     private string fileName;
     private Dictionary<int, int> histogram; //Times Visited: Occurrences
+    private List<float> lostnessScores;
     public CaveData CaveData;
+    private int totalNodes;
+    private int totalVisits;
     [SerializeField] private TimeRecorder timeRecorder;
+    [SerializeField] private LostnessTracker lostnessTracker;
 
     private void Start()
     {
         fileName = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".csv";
+        lostnessScores = new List<float>();
     }
 
     public void Initialize()
     {
+        SetTotalNodes();
         InvokeRepeating("FullRecordingProcess", 10f, 10f);
     }
 
     private void FullRecordingProcess()
     {
         FillData();
+
+        lostnessScores.Add(lostnessTracker.LostnessScore());
+
         RecordToCSV();
     }
 
@@ -61,7 +71,7 @@ public class HistogramGeneration : MonoBehaviour
 
     public void RecordToCSV()
     {
-        var lines = new List<string> { "Visits,Nodes,Times" };
+        var lines = new List<string> { "Visits,Nodes,Times,Time,Lostness" };
 
         int[] keysArray = histogram.Keys.ToArray();
         int[] valuesArray = histogram.Values.ToArray();
@@ -72,11 +82,11 @@ public class HistogramGeneration : MonoBehaviour
             {
                 if (i > timeRecorder.Times.Count)
                 {
-                    lines.Add($"{keysArray[i]},{valuesArray[i]}");
+                    lines.Add($"{keysArray[i]},{valuesArray[i]},,{i * 10f},{lostnessScores[i]}");
                     continue;
                 }
 
-                lines.Add($"{keysArray[i]},{valuesArray[i]},{timeRecorder.Times[i]}");
+                lines.Add($"{keysArray[i]},{valuesArray[i]},{timeRecorder.Times[i]},{i * 10f},{lostnessScores[i]}");
             }
         }
 
@@ -98,6 +108,18 @@ public class HistogramGeneration : MonoBehaviour
             File.WriteAllLines(fileName, lines);
     }
 
+    private void SetTotalNodes()
+    {
+        int result = 0;
+
+        for (int i = 0; i < CaveData.activeNodes.Count; i++)
+        {
+            if (CaveData.activeNodes[i].active) result++;
+        }
+
+        totalNodes = result;
+    }
+
     private int MaxValue()
     {
         int maxValue = 0;
@@ -110,5 +132,51 @@ public class HistogramGeneration : MonoBehaviour
         }
 
         return maxValue;
+    }
+
+    public float VisitsProportion(Node node)
+    {
+        return (float)node.timesVisited / (float)totalVisits;
+    }
+
+    public int TotalNodes
+    {
+        get { return totalNodes; }
+    }
+
+    public int TotalVisits
+    {
+        get 
+        {
+            int result = 0;
+            int[] visits = histogram.Values.ToArray();
+
+            for (int i = 0; i < visits.Length; i++)
+            {
+                result += histogram[visits[i]];
+            }
+
+            totalVisits = result;
+
+            return result;
+        }
+    }
+
+    public int TotalVisitedNodes
+    {
+        get
+        {
+            int result = 0;
+
+            int[] visits = histogram.Values.ToArray();
+            int[] nodes = histogram.Keys.ToArray();
+
+            for(int i = 0; i < visits.Length; i++)
+            {
+                if (visits[i] > 0) result += nodes[i];
+            }
+
+            return result;
+        }
     }
 }
