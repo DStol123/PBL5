@@ -1018,6 +1018,7 @@ GameObject:
   - component: {fileID: 175739693}
   - component: {fileID: 175739694}
   - component: {fileID: 175739695}
+  - component: {fileID: 175739696}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -1164,6 +1165,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HistogramGeneration
   CaveData: {fileID: 0}
+  timeRecorder: {fileID: 175739695}
+  lostnessTracker: {fileID: 175739696}
 --- !u!114 &175739695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1176,6 +1179,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 148e7cb654ea20f4db41065efe2bea13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeRecorder
+  Started: 0
+--- !u!114 &175739696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175739687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69747b0c0cb747d49b02e4e8654be16f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LostnessTracker
+  histogramGenerator: {fileID: 175739694}
+  huntManager: {fileID: 175739692}
 --- !u!1 &181958606
 GameObject:
   m_ObjectHideFlags: 0
