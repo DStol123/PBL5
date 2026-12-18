@@ -64,6 +64,8 @@ public class LostnessTracker : MonoBehaviour
         float result = (1f - (float)huntManager.ObjectsFound / (float)huntManager.ObjectsToFind) * 
             (1f - (float)histogramGenerator.TotalVisitedNodes / (float)histogramGenerator.TotalNodes);
 
+        histogramGenerator.unfinishedExplorationScores.Add(result);
+
         return result;
     }
 
