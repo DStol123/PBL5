@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private HistogramGeneration histogramGenerator;
 
+    [SerializeField] private GamepadUICycler gamepadUICycler;
+
     public GameObject Cave;
 
     private float timeAtLoad;
@@ -88,6 +90,8 @@ public class GameManager : MonoBehaviour
     public void GenerateCave()
     {
         if (caveGenerationStarted) return;
+
+        gamepadUICycler.canCycle = false;
 
         caveGenerationStarted = true;
 

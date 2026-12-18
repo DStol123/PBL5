@@ -4,7 +4,7 @@ public class GamepadUICycler : MonoBehaviour
 {
     [SerializeField] private UIManager uiManager;
     private int currentUI;
-    private bool canCycle;
+    public bool canCycle;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
