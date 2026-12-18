@@ -124,8 +124,6 @@ public class GameManager : MonoBehaviour
         rw.Initialize();
 
         cameraMovement.CaveData = caveData;
-
-        histogramGenerator.Initialize();
     }
     public bool LookInverted
     {

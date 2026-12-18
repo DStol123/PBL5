@@ -4,6 +4,7 @@ using Unity.Hierarchy;
 
 public class TimeRecorder : MonoBehaviour
 {
+    [SerializeField] private HistogramGeneration histogramGenerator;
     private float timeAtStart;
     private List<float> timesToFindObjects;
 
@@ -20,6 +21,8 @@ public class TimeRecorder : MonoBehaviour
         if (Started) return;
         
         timeAtStart = Time.time;
+
+        histogramGenerator.Initialize();
 
         Started = true;
     }

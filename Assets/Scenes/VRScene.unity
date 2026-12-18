@@ -1136,6 +1136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HuntManager
   ObjectsToFind: 0
   timeRecorder: {fileID: 175739695}
+  histogramGenerator: {fileID: 0}
   ScavengerHuntText: {fileID: 1866688001}
 --- !u!114 &175739693
 MonoBehaviour:
@@ -1164,6 +1165,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46f961f92d818d44ab5566d1e5919c64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HistogramGeneration
+  visitationConcentrationScores: []
+  revisitationScores: []
+  unfinishedExplorationScores: []
   CaveData: {fileID: 0}
   timeRecorder: {fileID: 175739695}
   lostnessTracker: {fileID: 175739696}
@@ -1179,6 +1183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 148e7cb654ea20f4db41065efe2bea13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeRecorder
+  histogramGenerator: {fileID: 175739694}
   Started: 0
 --- !u!114 &175739696
 MonoBehaviour:
