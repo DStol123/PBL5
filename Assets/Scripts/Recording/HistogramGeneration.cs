@@ -35,7 +35,7 @@ public class HistogramGeneration : MonoBehaviour
         InvokeRepeating("FullRecordingProcess", 10f, 10f);
     }
 
-    private void FullRecordingProcess()
+    public void FullRecordingProcess()
     {
         FillData();
 

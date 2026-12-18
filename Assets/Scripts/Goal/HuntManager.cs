@@ -6,6 +6,7 @@ public class HuntManager : MonoBehaviour
     public int ObjectsToFind;
     private int objectsFound;
     [SerializeField] TimeRecorder timeRecorder;
+    [SerializeField] HistogramGeneration histogramGenerator;
 
     [SerializeField] private TMP_Text ScavengerHuntText; 
 
@@ -26,6 +27,7 @@ public class HuntManager : MonoBehaviour
             objectsFound = value;
             if(objectsFound >= ObjectsToFind && objectsFound != 0)
             {
+                histogramGenerator.FullRecordingProcess();
                 ScavengerHuntText.text = "All Objects Found!";
                 return;
             }
