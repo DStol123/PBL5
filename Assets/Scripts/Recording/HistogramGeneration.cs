@@ -10,6 +10,9 @@ public class HistogramGeneration : MonoBehaviour
 {
     private string fileName;
     private Dictionary<int, int> histogram; //Times Visited: Occurrences
+    public List<float> visitationConcentrationScores;
+    public List<float> revisitationScores;
+    public List<float> unfinishedExplorationScores;
     private List<float> lostnessScores;
     public CaveData CaveData;
     private int totalNodes;
@@ -21,6 +24,9 @@ public class HistogramGeneration : MonoBehaviour
     {
         fileName = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".csv";
         lostnessScores = new List<float>();
+        visitationConcentrationScores = new List<float>();
+        revisitationScores = new List<float>();
+        unfinishedExplorationScores = new List<float>();
     }
 
     public void Initialize()
@@ -73,7 +79,7 @@ public class HistogramGeneration : MonoBehaviour
     {
         var lines = new List<string>
     {
-        "Visits,Nodes,Times,Time,Lostness"
+        "Visits,Nodes,Times,Time,Lostness,Visit Concentration,Revisitation,Unfinished Exploration"
     };
 
         int[] keysArray = histogram.Keys.OrderBy(k => k).ToArray();
@@ -81,7 +87,10 @@ public class HistogramGeneration : MonoBehaviour
         int rowCount = Mathf.Max(
             histogram.Count,
             timeRecorder.Times.Count,
-            lostnessScores.Count
+            lostnessScores.Count,
+            visitationConcentrationScores.Count,
+            revisitationScores.Count,
+            unfinishedExplorationScores.Count
         );
 
         for (int i = 0; i < rowCount; i++)
@@ -101,7 +110,16 @@ public class HistogramGeneration : MonoBehaviour
             string lostness = i < lostnessScores.Count
                 ? lostnessScores[i].ToString() : "";
 
-            lines.Add($"{visits},{nodes},{times},{time},{lostness}");
+            string visitConcentration = i < visitationConcentrationScores.Count
+                ? visitationConcentrationScores[i].ToString() : "";
+
+            string revisitation = i < revisitationScores.Count
+                ? revisitationScores[i].ToString() : "";
+
+            string unfinishedExploration = i < unfinishedExplorationScores.Count
+                ? unfinishedExplorationScores[i].ToString() : "";
+
+            lines.Add($"{visits},{nodes},{times},{time},{lostness},{visitConcentration},{revisitation},{unfinishedExploration}");
         }
 
         File.WriteAllLines(fileName, lines);

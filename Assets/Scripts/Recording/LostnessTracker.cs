@@ -15,7 +15,7 @@ public class LostnessTracker : MonoBehaviour
         return combinedScore + (1 - combinedScore) * UnfinishedExplorationScore();
     }
 
-    private float VisitationDistribution()
+    public float VisitationDistribution()
     {
         totalVisitedNodes = histogramGenerator.TotalVisitedNodes;
 
@@ -36,21 +36,38 @@ public class LostnessTracker : MonoBehaviour
             summation += proportion * Mathf.Log(proportion);
         }
 
-        return 1f + summation / Mathf.Log(totalVisitedNodes);
+        float result = 1f + summation / Mathf.Log(totalVisitedNodes);
+
+        histogramGenerator.visitationConcentrationScores.Add(result);
+
+        return result;
     }
 
-    private float RevisitationScore()
+    public float RevisitationScore()
     {
-        return 1 - (float)histogramGenerator.TotalVisitedNodes / (float)histogramGenerator.TotalVisits;
+        float result = 1 - (float)histogramGenerator.TotalVisitedNodes / (float)histogramGenerator.TotalVisits;
+
+        histogramGenerator.revisitationScores.Add(result);
+
+        return result;
     }
     
-    private float UnfinishedExplorationScore()
+    public float UnfinishedExplorationScore()
     {
-        if (huntManager.ObjectsToFind == 0 || histogramGenerator.TotalNodes == 0) return 0f;
-        return (1f - huntManager.ObjectsFound / huntManager.ObjectsToFind) * (1f - histogramGenerator.TotalVisitedNodes / histogramGenerator.TotalNodes);
+        if (huntManager.ObjectsToFind == 0 || histogramGenerator.TotalNodes == 0)
+        {
+            histogramGenerator.unfinishedExplorationScores.Add(0f);
+
+            return 0f;
+        }
+
+        float result = (1f - (float)huntManager.ObjectsFound / (float)huntManager.ObjectsToFind) * 
+            (1f - (float)histogramGenerator.TotalVisitedNodes / (float)histogramGenerator.TotalNodes);
+
+        return result;
     }
 
-    private float CombinedScore()
+    public float CombinedScore()
     {
         return 0.5f * (VisitationDistribution() + RevisitationScore());
     }
