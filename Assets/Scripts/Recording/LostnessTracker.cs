@@ -12,7 +12,7 @@ public class LostnessTracker : MonoBehaviour
     {
         float combinedScore = CombinedScore();
 
-        return combinedScore + (1 - combinedScore) * UnfinishedExplorationScore();
+        return combinedScore * (1f + (1f - combinedScore) * UnfinishedExplorationScore());
     }
 
     public float VisitationDistribution()
