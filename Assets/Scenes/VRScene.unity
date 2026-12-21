@@ -1079,12 +1079,13 @@ MonoBehaviour:
   positionTracker: {fileID: 407071093}
   caveGenerationFinished: 0
   histogramGenerator: {fileID: 175739694}
+  gamepadUICycler: {fileID: 195975502}
   Cave: {fileID: 0}
   caveFillPercent: 0.8
   caveWidth: 100
   caveHeight: 100
   caveDepth: 100
-  caveSeed: 
+  caveSeed: SEEED
   maxTunnelLength: 12
   maxRadius: 6
   minRadius: 1.5
@@ -1453,6 +1454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GamepadUICycler
   uiManager: {fileID: 175739688}
+  canCycle: 0
 --- !u!1 &253734325
 GameObject:
   m_ObjectHideFlags: 0

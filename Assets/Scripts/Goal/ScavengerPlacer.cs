@@ -30,8 +30,6 @@ public class ScavengerPlacer : MonoBehaviour
     {
         if (SHobjectsToPlace.Count == 0) return;
 
-        placed++;
-
         GameObject soObject = Instantiate(SHobjectsToPlace[0], position, rotation);
 
         soObject.transform.SetParent(gameManager.Cave.transform, false);
@@ -41,6 +39,8 @@ public class ScavengerPlacer : MonoBehaviour
         ScavengerObject so = soObject.GetComponent<ScavengerObject>();
 
         active[placed] = so;
+
+        placed++;
 
         so.HuntManager = huntManager;
 
