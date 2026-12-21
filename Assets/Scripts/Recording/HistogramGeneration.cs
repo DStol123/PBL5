@@ -13,7 +13,9 @@ public class HistogramGeneration : MonoBehaviour
     public List<float> visitationConcentrationScores;
     public List<float> revisitationScores;
     public List<float> unfinishedExplorationScores;
+    public List<float> giniScores;
     private List<float> lostnessScores;
+    public List<float> lostnessGiniScores;
     public CaveData CaveData;
     private int totalNodes;
     private int totalVisits;
@@ -27,6 +29,8 @@ public class HistogramGeneration : MonoBehaviour
         visitationConcentrationScores = new List<float>();
         revisitationScores = new List<float>();
         unfinishedExplorationScores = new List<float>();
+        giniScores = new List<float>();
+        lostnessGiniScores = new List<float>();
     }
 
     public void Initialize()
@@ -40,6 +44,8 @@ public class HistogramGeneration : MonoBehaviour
         FillData();
 
         lostnessScores.Add(lostnessTracker.LostnessScore());
+
+        lostnessGiniScores.Add(lostnessTracker.LostnessGiniScore());
 
         RecordToCSV();
     }
@@ -79,7 +85,7 @@ public class HistogramGeneration : MonoBehaviour
     {
         var lines = new List<string>
     {
-        "Visits,Nodes,Times,Time,Lostness,Visit Concentration,Revisitation,Unfinished Exploration"
+        "Visits,Nodes,Times,Time,Lostness,Visit Concentration,Revisitation,Unfinished Exploration,Gini,Lostness Gini"
     };
 
         int[] keysArray = histogram.Keys.OrderBy(k => k).ToArray();
@@ -90,7 +96,9 @@ public class HistogramGeneration : MonoBehaviour
             lostnessScores.Count,
             visitationConcentrationScores.Count,
             revisitationScores.Count,
-            unfinishedExplorationScores.Count
+            unfinishedExplorationScores.Count,
+            giniScores.Count,
+            lostnessGiniScores.Count
         );
 
         for (int i = 0; i < rowCount; i++)
@@ -119,7 +127,13 @@ public class HistogramGeneration : MonoBehaviour
             string unfinishedExploration = i < unfinishedExplorationScores.Count
                 ? unfinishedExplorationScores[i].ToString() : "";
 
-            lines.Add($"{visits},{nodes},{times},{time},{lostness},{visitConcentration},{revisitation},{unfinishedExploration}");
+            string gini = i < giniScores.Count
+                ? giniScores[i].ToString() : "";
+
+            string lostnessGini = i < lostnessGiniScores.Count
+                ? lostnessGiniScores[i].ToString() : "";
+
+            lines.Add($"{visits},{nodes},{times},{time},{lostness},{visitConcentration},{revisitation},{unfinishedExploration},{gini},{lostnessGini}");
         }
 
         File.WriteAllLines(fileName, lines);

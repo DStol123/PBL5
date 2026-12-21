@@ -4,6 +4,7 @@ public class UserRotationTracker : MonoBehaviour
 {
     [SerializeField] private GameObject userCapsule;
     [SerializeField] private UserRotationTracker counterpart;
+    [SerializeField] private bool user;
     [SerializeField] private bool inverted;
     [SerializeField] private bool disabled;
 
@@ -18,7 +19,7 @@ public class UserRotationTracker : MonoBehaviour
     void Update()
     {
         if (disabled) return;
-        Vector3 additionFromUserRotation = userCapsule.transform.localEulerAngles;
+        Vector3 additionFromUserRotation = user ? userCapsule.transform.eulerAngles : userCapsule.transform.localEulerAngles;
         if (inverted)
         {
             transform.rotation = Quaternion.identity;
